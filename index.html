@@ -2,8 +2,8 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frontend Kids · 1-Qo‘shimcha dars: HTML asoslari (Tezkor intensiv)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Frontend Kids · 1-Qo‘shimcha dars: Uyga vazifa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -46,39 +46,50 @@
       font-family: 'Inter', sans-serif;
       background: var(--bg-outer);
       color: var(--text-main);
-      height: 100vh;
-      overflow: hidden;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       transition: background 0.25s, color 0.25s;
     }
 
     code, .mono { font-family: 'JetBrains Mono', monospace; }
 
     .topbar {
-      height: 62px;
-      padding: 0 24px;
+      min-height: 60px;
+      padding: 8px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       border-bottom: 1px solid var(--border-subtle);
-      background: rgba(3, 34, 41, 0.9);
+      background: rgba(3, 34, 41, 0.92);
       z-index: 10;
     }
-    body.light-mode .topbar { background: rgba(255, 255, 255, 0.94); }
+    body.light-mode .topbar { background: rgba(255, 255, 255, 0.95); }
 
     .eyebrow {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.3px;
       color: var(--cyan);
       font-weight: 800;
     }
     .lesson-title { font-size: 14px; font-weight: 700; }
 
+    .home-pill {
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--cyan-border);
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 11px;
+    }
+
     .icon-btn {
       height: 36px;
-      padding: 0 14px;
+      padding: 0 13px;
       border-radius: 999px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-card);
@@ -97,13 +108,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px 24px;
+      padding: 14px 20px;
       overflow: hidden;
     }
 
     .frame {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1140px;
       height: 100%;
       max-height: 640px;
       background-color: var(--bg-canvas);
@@ -113,17 +124,18 @@
       background-size: 28px 28px;
       border: 1px solid var(--cyan-border);
       border-radius: 24px;
-      padding: 26px 34px;
+      padding: 24px 30px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.35);
     }
 
-    .slide { display: none; height: 100%; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .slide { display: none; min-height: 100%; flex-direction: column; justify-content: space-between; gap: 14px; }
     .slide.active { display: flex; }
 
     .tag { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    h1.stitle { font-size: 29px; font-weight: 900; line-height: 1.15; }
-    p.ssub { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+    h1.stitle { font-size: clamp(22px, 3vw, 29px); font-weight: 900; line-height: 1.16; }
+    p.ssub { color: var(--text-muted); font-size: 14px; margin-top: 4px; line-height: 1.45; }
 
     .btn-cyan {
       background: var(--cyan);
@@ -142,7 +154,7 @@
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 12px;
@@ -154,19 +166,8 @@
     .btn-ghost.active { border-color: var(--cyan); background: var(--cyan-dim); color: var(--cyan); }
 
     /* SLIDE 1: HTML vs CSS vs JS */
-    .split-2 { display: grid; grid-template-columns: 1fr 1.05fr; gap: 22px; flex: 1; align-items: stretch; }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .split-2 { display: grid; grid-template-columns: 1fr 1.05fr; gap: 20px; flex: 1; align-items: stretch; }
     .layer-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-
     .demo-site-box {
       border-radius: 14px;
       padding: 20px;
@@ -190,7 +191,7 @@
       padding: 4px 10px;
       border-radius: 0;
       font-family: "Times New Roman", serif;
-      font-weight: normal;
+      width: fit-content;
     }
     .demo-site-box.mode-css {
       background: linear-gradient(135deg, #0f172a, #1e293b);
@@ -248,14 +249,23 @@
       transform: scale(1.03);
     }
 
-    /* SLIDE 2: FILE & BROWSER */
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; }
-    .step-num { font-size: 28px; font-weight: 900; color: var(--cyan); }
+    /* SLIDE 2: CHEAT SHEET */
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; flex: 1; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
     .code-box {
       background: #03191e;
       color: #7dd3fc;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       line-height: 1.5;
@@ -263,104 +273,28 @@
       white-space: pre-wrap;
     }
 
-    /* SLIDE 3: CAR (HTML, HEAD, BODY, TITLE) */
-    .car-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; flex: 1; }
-    .car-box {
-      background: radial-gradient(circle at 50% 25%, #0c4d5b 0%, #03191f 88%);
-      border: 1.5px solid var(--cyan-border);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .part-btn {
+    /* SLIDE 3: MINI QUIZ */
+    .quiz-list { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: center; }
+    .q-row {
       background: var(--bg-card);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 10px 14px;
-      color: var(--text-main);
-      text-align: left;
-      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      width: 100%;
+      flex-wrap: wrap;
     }
-    .part-btn.active { border-color: var(--cyan); background: var(--bg-card-hover); }
+    .q-row.ok { border-color: var(--green); background: rgba(52, 211, 153, 0.14); }
+    .q-row.bad { border-color: var(--red); background: rgba(251, 113, 133, 0.14); }
 
-    /* SLIDE 4: REAL UZBEK BOOK ANALOGY (H1-H6 & P) */
-    .book-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; flex: 1; }
-    .real-book-sheet {
-      background: linear-gradient(to right, #e7dec8 0%, #fdf8ec 5%, #fffdf7 95%, #efe7d3 100%);
-      color: #1e293b;
-      border-radius: 6px 16px 16px 6px;
-      padding: 24px 30px;
-      border-left: 12px solid #78350f;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), inset 4px 0 10px rgba(0, 0, 0, 0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-family: Georgia, "Times New Roman", serif;
-      position: relative;
-    }
-    .book-header-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: #78716c;
-      border-bottom: 1px solid #e7e5e4;
-      padding-bottom: 6px;
-      font-family: 'Inter', sans-serif;
-    }
-    .book-h1-center {
-      text-align: center;
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      color: #0f172a;
-      margin: 10px 0 4px;
-    }
-    .book-h2-sub {
-      text-align: center;
-      font-size: 15px;
-      font-weight: 700;
-      color: #92400e;
-      font-style: italic;
-      margin-bottom: 10px;
-    }
-    .book-p-text {
-      font-size: 14px;
-      line-height: 1.62;
-      text-indent: 24px;
-      color: #1c1917;
-      margin-bottom: 8px;
-    }
-    .book-footer-page {
-      text-align: center;
-      font-size: 12px;
-      color: #78716c;
-      border-top: 1px solid #e7e5e4;
-      padding-top: 6px;
-    }
-
-    /* SLIDE 5: IMG & A */
-    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; }
-    .sample-img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--cyan-border);
-    }
-
-    /* SLIDE 6: LIVE PLAYGROUND */
-    .play-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; }
+    /* SLIDE 4: PLAYGROUND */
+    .play-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
     textarea.editor {
       width: 100%;
       flex: 1;
-      min-height: 220px;
+      min-height: 210px;
       background: #03191e;
       color: #7dd3fc;
       border: 1px solid var(--border-subtle);
@@ -380,43 +314,104 @@
       overflow-y: auto;
       flex: 1;
     }
-    .preview-box img { max-width: 100%; max-height: 140px; border-radius: 8px; margin: 8px 0; }
+    .preview-box img { max-width: 100%; max-height: 130px; border-radius: 8px; margin: 8px 0; }
     .preview-box a { color: #0284c7; font-weight: 700; }
 
+    /* SLIDE 5: MAIN HOMEWORK */
+    .hw-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; flex: 1; }
+    .step-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.45; }
+    .num-sq {
+      width: 24px; height: 24px;
+      border-radius: 6px;
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      font-weight: 800;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .browser-mock {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .b-bar {
+      display: flex; align-items: center; gap: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #0369a1;
+      font-weight: 800;
+    }
+
+    /* SLIDE 6: CHECKLIST */
+    .check-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .check-card.done { border-color: var(--green); background: rgba(52, 211, 153, 0.14); color: var(--green); }
+
     .bottombar {
-      height: 58px;
-      padding: 0 24px;
+      min-height: 58px;
+      padding: 8px 20px;
       border-top: 1px solid var(--border-subtle);
-      background: rgba(3, 34, 41, 0.92);
+      background: rgba(3, 34, 41, 0.94);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
-    body.light-mode .bottombar { background: rgba(255, 255, 255, 0.95); }
+    body.light-mode .bottombar { background: rgba(255, 255, 255, 0.96); }
+    .dots { display: flex; gap: 6px; flex: 1; max-width: 420px; }
+    .dot { height: 6px; flex: 1; border-radius: 999px; background: rgba(255,255,255,0.16); cursor: pointer; }
+    body.light-mode .dot { background: rgba(8,47,56,0.16); }
+    .dot.active { background: var(--cyan); }
+
+    @media (max-width: 820px) {
+      .split-2, .cheat-grid, .play-grid, .hw-grid { grid-template-columns: 1fr; }
+      .home-pill { display: none; }
+    }
   </style>
 </head>
 <body>
 
   <header class="topbar">
     <div>
-      <div class="eyebrow">1-QO‘SHIMCHA DARS · 90 DAQIQA INTENSIV</div>
-      <div class="lesson-title">HTML asoslari — yangi qo‘shilgan o‘quvchilar uchun</div>
+      <div class="eyebrow">1-QO‘SHIMCHA DARS · UYGA VAZIFA</div>
+      <div class="lesson-title">HTML asoslari — Mustaqil takrorlash va amaliyot</div>
     </div>
-    <div style="display:flex; align-items:center; gap:10px;">
+
+    <div class="home-pill">🏠 UYDA BAJARISH UCHUN</div>
+
+    <div style="display:flex; align-items:center; gap:8px;">
       <span class="mono" style="font-size:13px; font-weight:800; color:var(--cyan);" id="slideCounter">1 / 6</span>
       <button class="icon-btn" onclick="document.body.classList.toggle('light-mode')">☾ / ☀</button>
     </div>
   </header>
 
   <main class="stage">
-    <div class="frame">
+    <div class="frame" id="scrollFrame">
 
-      <!-- SLIDE 1: HTML vs CSS vs JS -->
+      <!-- SLIDE 1: HTML vs CSS vs JS EXAMPLE -->
       <section class="slide active">
         <div>
-          <div class="tag">&lt;01 · html-nima&gt;</div>
-          <h1 class="stitle">HTML nima? Sayt qanday “quriladi”?</h1>
-          <p class="ssub">Tugmalarni bosib ko‘ring: <b>HTML</b> — skelet/matn/rasm, <b>CSS</b> — chiroy, <b>JS</b> — harakat.</p>
+          <div class="tag">&lt;01 · html-css-js&gt;</div>
+          <h1 class="stitle">Eslatma: HTML, CSS va JS farqi</h1>
+          <p class="ssub">Tugmalarni bosib ko‘ring: <b>HTML</b> — sayt skeleti, <b>CSS</b> — chiroy, <b>JS</b> — harakat.</p>
         </div>
 
         <div class="split-2">
@@ -427,7 +422,7 @@
               <button class="btn-ghost" id="lBtnJs" onclick="setLayer('js')">3. + JS (Harakat)</button>
             </div>
             <div id="layerExplain" style="font-size:14px; line-height:1.5; color:var(--text-muted);">
-              <b>HTML:</b> Sahifadagi yozuv, sarlavha, rasm va tugmani joylashtiradi. Hozircha bezaksiz, lekin <b>siz yozadigan asosiy kod shu!</b>
+              <b>HTML:</b> Sahifadagi sarlavha, matn va tugmani joylashtiradi. Hozircha bezaksiz, lekin <b>siz yozadigan asosiy kod shu!</b>
             </div>
             <div class="code-box" id="layerCode">&lt;h1&gt;PDP Junior&lt;/h1&gt;
 &lt;p&gt;Men HTML o‘rganyapman.&lt;/p&gt;
@@ -444,202 +439,138 @@
         </div>
       </section>
 
-      <!-- SLIDE 2: CREATE FILE & OPEN IN BROWSER -->
+      <!-- SLIDE 2: CHEAT SHEET -->
       <section class="slide">
         <div>
-          <div class="tag">&lt;02 · fayl-va-brauzer&gt;</div>
-          <h1 class="stitle">HTML fayl yaratish va brauzerda ochish</h1>
-          <p class="ssub">10 daqiqada birinchi sahifani ochamiz — ortiqcha cho‘zmasdan, to‘g‘ridan-to‘g‘ri amaliyotga!</p>
+          <div class="tag">&lt;02 · tezkor-eslatma&gt;</div>
+          <h1 class="stitle">Bugun o‘rgangan barcha teglarimiz</h1>
+          <p class="ssub">Uyga vazifani boshlashdan oldin shu 4 ta qoidani eslab oling:</p>
         </div>
 
-        <div class="steps-grid">
+        <div class="cheat-grid">
           <div class="card">
             <div>
-              <div class="step-num">01</div>
-              <h3 style="margin:6px 0;">Fayl yarating</h3>
-              <p class="ssub">Ish stoli yoki papkada <code>index.html</code> nomli fayl yarating (oxiri <code>.html</code> bo‘lsin).</p>
+              <b style="color:var(--cyan);">1. Fayl ochish va saqlash</b>
+              <p class="ssub">Fayl nomi <code>.html</code> bilan tugaydi. VS Code’da <code>! + Tab</code> tayyor skelet chiqaradi.</p>
             </div>
-            <div class="code-box">index.html  ✅
-matn.txt    ❌</div>
+            <div class="code-box">Fayl nomi: index.html
+Skelet: ! + Tab | Saqlash: Ctrl + S</div>
           </div>
 
           <div class="card">
             <div>
-              <div class="step-num">02</div>
-              <h3 style="margin:6px 0;">Skelet yozing</h3>
-              <p class="ssub">VS Code’da <code>!</code> yozib <b>Tab</b> bosing — tayyor HTML5 skelet chiqadi.</p>
+              <b style="color:var(--yellow);">2. Mashina tuzilishi</b>
+              <p class="ssub"><code>&lt;head&gt;</code> — kapot osti (ichida <code>&lt;title&gt;</code> tab nomi), <code>&lt;body&gt;</code> — ekranda ko‘rinadigan salon.</p>
             </div>
-            <div class="code-box">&lt;!DOCTYPE html&gt;
-&lt;html lang="uz"&gt;
-&lt;head&gt;&lt;title&gt;Salom&lt;/title&gt;&lt;/head&gt;
-&lt;body&gt;&lt;h1&gt;Salom!&lt;/h1&gt;&lt;/body&gt;
-&lt;/html&gt;</div>
+            <div class="code-box">&lt;head&gt;&lt;title&gt;Tab nomi&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;Ko'rinadigan qism&lt;/body&gt;</div>
           </div>
 
           <div class="card">
             <div>
-              <div class="step-num">03</div>
-              <h3 style="margin:6px 0;">Brauzerda oching</h3>
-              <p class="ssub"><code>Ctrl + S</code> bilan saqlang va faylni Chrome/brauzerda oching. Kodni o‘zgartirsangiz: <code>Ctrl + S</code> ➔ <code>F5</code>.</p>
+              <b style="color:var(--green);">3. Kitob sarlavhalari va matn</b>
+              <p class="ssub"><code>&lt;h1&gt;</code> — eng katta kirish sarlavhasi, <code>&lt;h2&gt;–&lt;h6&gt;</code> — kichik sarlavhalar, <code>&lt;p&gt;</code> — o‘qish matni.</p>
             </div>
-            <div class="code-box">Saqlash:   Ctrl + S
-Yangilash: F5</div>
+            <div class="code-box">&lt;h1&gt;KIRISH&lt;/h1&gt;
+&lt;p&gt;Kitob haqida qiziqarli matn...&lt;/p&gt;</div>
+          </div>
+
+          <div class="card">
+            <div>
+              <b style="color:var(--cyan);">4. Rasm va Havola (Link)</b>
+              <p class="ssub">Rasm uchun <code>src</code>, havola uchun <code>href</code> atributi ishlatiladi.</p>
+            </div>
+            <div class="code-box">&lt;img src="rasm.jpg" alt="Rasm"&gt;
+&lt;a href="https://pdp.uz"&gt;Saytga o'tish&lt;/a&gt;</div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 3: HTML, HEAD, BODY, TITLE (CAR METAPHOR) -->
-      <section class="slide">
-        <div>
-          <div class="tag">&lt;03 · html-head-body-title&gt;</div>
-          <h1 class="stitle">html, head, body, title — Mashina misolida</h1>
-          <p class="ssub">O‘ngdagi qismlarni bosing — chapdagi mashinada qayerda joylashgani ko‘rinadi:</p>
-        </div>
-
-        <div class="car-grid">
-          <div class="car-box">
-            <svg viewBox="0 0 500 230" style="width:100%; max-height:205px;">
-              <rect id="carBodyBox" x="35" y="25" width="430" height="180" rx="22" fill="rgba(24,224,247,0.06)" stroke="#18e0f7" stroke-width="2.5" stroke-dasharray="7 5"/>
-              <text x="250" y="45" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="800" fill="#18e0f7">&lt;html&gt; — BUTUN MASHINA KUZOVI &lt;/html&gt;</text>
-
-              <path d="M70 165 Q78 125 145 118 L200 72 Q270 66 332 118 L412 130 Q434 140 428 165 Z" fill="#0a4654" stroke="#18e0f7" stroke-width="2"/>
-
-              <rect id="carHeadBox" x="342" y="122" width="76" height="36" rx="8" fill="#042128" stroke="#facc15" stroke-width="2"/>
-              <text x="380" y="138" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="800" fill="#facc15">&lt;head&gt; MOTOR</text>
-              <text x="380" y="151" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#fde047">&lt;title&gt; nom</text>
-
-              <path id="carBodyInterior" d="M168 118 L206 80 Q266 76 318 118 Z" fill="#03191e" stroke="#34d399" stroke-width="2"/>
-              <text x="242" y="146" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="800" fill="#34d399">&lt;body&gt; SALON &lt;/body&gt;</text>
-
-              <circle cx="140" cy="170" r="22" fill="#0f172a" stroke="#18e0f7" stroke-width="3.5"/>
-              <circle cx="362" cy="170" r="22" fill="#0f172a" stroke="#18e0f7" stroke-width="3.5"/>
-            </svg>
-            <div id="carInfo" style="width:100%; background:#03191e; border:1px solid var(--cyan-border); border-radius:10px; padding:9px 12px; font-size:13px; text-align:center;">
-              <b>&lt;html&gt;</b> — Butun saytni o‘rab turuvchi asosiy korpus.
-            </div>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:10px; justify-content:center;">
-            <button class="part-btn active" onclick="pickCar(0, this)">
-              <span class="mono" style="color:var(--cyan); font-weight:800; min-width:90px;">&lt;html&gt;</span>
-              <span>Butun kuzov — hamma teg shu ichida.</span>
-            </button>
-            <button class="part-btn" onclick="pickCar(1, this)">
-              <span class="mono" style="color:var(--yellow); font-weight:800; min-width:90px;">&lt;head&gt;</span>
-              <span>Kapot osti — ekranda ko‘rinmaydi, ichki sozlamalar turadi.</span>
-            </button>
-            <button class="part-btn" onclick="pickCar(2, this)">
-              <span class="mono" style="color:var(--green); font-weight:800; min-width:90px;">&lt;title&gt;</span>
-              <span><code>&lt;head&gt;</code> ichidagi nom — brauzerning yuqori tabida ko‘rinadi.</span>
-            </button>
-            <button class="part-btn" onclick="pickCar(3, this)">
-              <span class="mono" style="color:var(--green); font-weight:800; min-width:90px;">&lt;body&gt;</span>
-              <span>Salon — foydalanuvchi ko‘radigan hamma narsa shu yerda.</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 4: REAL UZBEK BOOK ANALOGY (H1-H6 & P) -->
-      <section class="slide">
-        <div>
-          <div class="tag">&lt;04 · h1-h6-va-p&gt;</div>
-          <h1 class="stitle">h1–h6 va p — Haqiqiy kitob sahifasi misolida</h1>
-          <p class="ssub">Kitobning 1-sahifasida o‘rtada katta <b>KIRISH (h1)</b> turadi, pastida esa o‘qish matnlari <b>(p)</b> yoziladi.</p>
-        </div>
-
-        <div class="book-grid">
-          <!-- LEFT: REAL BOOK 1ST PAGE -->
-          <div class="real-book-sheet">
-            <div class="book-header-meta">
-              <span>Xudoyberdi To‘xtaboyev</span>
-              <span>“Sariq devni minib”</span>
-            </div>
-
-            <div>
-              <div class="book-h1-center">KIRISH</div>
-              <div class="book-h2-sub">Sehrli qalpoqcha va Hoshimjon sarguzashtlari</div>
-
-              <p class="book-p-text">
-                Aziz o‘quvchi! Qo‘lingizdagi bu kitob oddiy bola — Hoshimjonning boshidan kechirgan ajoyib va g‘aroyib sarguzashtlari haqida hikoya qiladi.
-              </p>
-              <p class="book-p-text">
-                Kunlarning birida u qadimiy sehrli qalpoqchani topib oladi. Qalpoqchani kiygan odam ko‘zga ko‘rinmas bo‘lib qoladi va har qanday yumushni bir zumda bajaradi. Ammo ilm va mehnatsiz erishilgan mo‘jiza uni qanday kulgili holatlarga solganini birga o‘qiymiz!
-              </p>
-            </div>
-
-            <div class="book-footer-page">— 3 —</div>
-          </div>
-
-          <!-- RIGHT: HTML CODE -->
-          <div class="card">
-            <div style="font-weight:800; color:var(--cyan);">Kitob sahifasining HTML kodi:</div>
-            <div class="code-box">&lt;!-- O'rtadagi eng katta sarlavha --&gt;
-&lt;h1&gt;KIRISH&lt;/h1&gt;
-
-&lt;!-- Kitob va bo'lim nomi --&gt;
-&lt;h2&gt;Sehrli qalpoqcha va Hoshimjon sarguzashtlari&lt;/h2&gt;
-
-&lt;!-- O'qish uchun asosiy matnlar --&gt;
-&lt;p&gt;Aziz o‘quvchi! Qo‘lingizdagi bu kitob...&lt;/p&gt;
-&lt;p&gt;Kunlarning birida u qadimiy sehrli qalpoqchani...&lt;/p&gt;
-
-&lt;!-- Kichikroq sarlavha darajalari --&gt;
-&lt;h3&gt;1-bob&lt;/h3&gt; ... &lt;h6&gt;Izoh&lt;/h6&gt;</div>
-            <div style="font-size:13px; color:var(--text-muted); line-height:1.5;">
-              • <code>&lt;h1&gt;</code> — kitobning eng katta bosh sarlavhasi (<b>KIRISH</b>).<br>
-              • <code>&lt;h2&gt;</code>–<code>&lt;h6&gt;</code> — bob va kichik bo‘lim sarlavhalari.<br>
-              • <code>&lt;p&gt;</code> — o‘qish uchun yozilgan oddiy xatboshilar (abzas).
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 5: IMG & A -->
-      <section class="slide">
-        <div>
-          <div class="tag">&lt;05 · img-va-a&gt;</div>
-          <h1 class="stitle">img (rasm) va a (havola / link)</h1>
-          <p class="ssub">Rasm uchun <code>src</code> atributi, link uchun esa <code>href</code> atributi ishlatiladi.</p>
-        </div>
-
-        <div class="media-grid">
-          <div class="card">
-            <div>
-              <h3 style="color:var(--cyan); margin-bottom:6px;">🖼️ &lt;img&gt; — Rasm qo‘yish</h3>
-              <p class="ssub">Yopiluvchi tegi yo‘q! <code>src</code> ichiga rasm manzili yoziladi.</p>
-            </div>
-            <img class="sample-img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=60" alt="Kosmos rasmi" />
-            <div class="code-box">&lt;img src="rasm.jpg" alt="Rasm"&gt;</div>
-          </div>
-
-          <div class="card">
-            <div>
-              <h3 style="color:var(--yellow); margin-bottom:6px;">🔗 &lt;a&gt; — Link (havola) qo‘yish</h3>
-              <p class="ssub">Bosilganda boshqa saytga o‘tkazadi. Manzil <code>href</code> ichida yoziladi.</p>
-            </div>
-            <div style="background:var(--bg-deep); padding:18px; border-radius:12px; border:1px solid var(--border-subtle);">
-              <div style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">Sinab ko‘ring:</div>
-              <a href="https://pdp.uz" target="_blank" style="color:var(--cyan); font-weight:800; font-size:16px;">👉 PDP saytiga o‘tish</a>
-            </div>
-            <div class="code-box">&lt;a href="https://pdp.uz"&gt;PDP saytiga o‘tish&lt;/a&gt;</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 6: LIVE PRACTICE -->
+      <!-- SLIDE 3: MINI QUIZ -->
       <section class="slide">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
-            <div class="tag">&lt;06 · amaliyot&gt;</div>
-            <h1 class="stitle">Jonli sinov: h1, p, img va a ni birga yozing!</h1>
+            <div class="tag">&lt;03 · mini-test&gt;</div>
+            <h1 class="stitle">O‘zingizni sinab ko‘ring (5 savol)</h1>
+            <p class="ssub">Har bir savolda to‘g‘ri tugmani bosing:</p>
           </div>
-          <button class="btn-ghost" onclick="resetPractice()">↻ Namuna kodni tiklash</button>
+          <span class="mono" style="background:var(--cyan); color:#032229; padding:5px 12px; border-radius:999px; font-weight:800;" id="quizScore">0 / 5</span>
+        </div>
+
+        <div class="quiz-list" id="quizList"></div>
+      </section>
+
+      <!-- SLIDE 4: LIVE SANDBOX -->
+      <section class="slide">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div class="tag">&lt;04 · jonli-mashq&gt;</div>
+            <h1 class="stitle">Kodni o‘zgartirib sinab ko‘ring</h1>
+          </div>
+          <button class="btn-ghost" onclick="resetSandbox()">↻ Qaytarish</button>
         </div>
 
         <div class="play-grid">
-          <textarea class="editor" id="liveEditor" oninput="updatePreview()"></textarea>
-          <div class="preview-box" id="livePreview"></div>
+          <textarea class="editor" id="sbEditor" oninput="renderSandbox()"></textarea>
+          <div class="preview-box" id="sbPreview"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: MAIN HOMEWORK -->
+      <section class="slide">
+        <div>
+          <div class="tag">&lt;05 · asosiy-vazifa&gt;</div>
+          <h1 class="stitle">Uyga vazifa: “Sevimli kitobim yoki qahramonim”</h1>
+          <p class="ssub">Muddat: keyingi darsgacha. Tayyor sahifani brauzerda ochib, skrinshotini Telegram guruhiga yuboring.</p>
+        </div>
+
+        <div class="hw-grid">
+          <div class="card">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="font-size:12px; font-weight:800; color:var(--cyan);">BAJARISH QADAMLARI:</div>
+              <div class="step-item"><span class="num-sq">1</span><span>Kompyuterda <code>sevimli-kitobim.html</code> nomli fayl yarating va <code>! + Tab</code> bilan skeletni oching.</span></div>
+              <div class="step-item"><span class="num-sq">2</span><span><code>&lt;title&gt;</code> ichiga sahifa nomini yozing.</span></div>
+              <div class="step-item"><span class="num-sq">3</span><span><code>&lt;body&gt;</code> ichida: <b>1 ta &lt;h1&gt;</b> (kitob yoki qahramon nomi), <b>1 ta &lt;h2&gt;</b> (muallif yoki bo‘lim) va kamida <b>2 ta &lt;p&gt;</b> (qisqacha mazmuni) yozing.</span></div>
+              <div class="step-item"><span class="num-sq">4</span><span><b>1 ta &lt;img src="..."&gt;</b> rasm va <b>1 ta &lt;a href="..."&gt;</b> (Wikipedia yoki YouTube havolasi) qo‘shing.</span></div>
+            </div>
+            <div style="background:var(--bg-deep); padding:10px 12px; border-radius:10px; font-size:12px; color:var(--text-muted);">
+              💡 Masalan: <b>“Sariq devni minib”</b>, <b>“Garri Potter”</b> yoki o‘zingiz yoqtirgan boshqa kitob/o‘yin haqida yozishingiz mumkin!
+            </div>
+          </div>
+
+          <div class="card" style="padding:12px;">
+            <div style="font-size:11px; font-weight:800; color:var(--text-muted); text-align:center;">SHUNDAY KO‘RINISHI KERAK (NAMUNA)</div>
+            <div class="browser-mock">
+              <div class="b-bar">🌐 Sariq devni minib — sevimli-kitobim.html</div>
+              <h1 style="font-size:22px; font-weight:900;">Sariq devni minib</h1>
+              <h2 style="font-size:15px; color:#0284c7;">Muallif: Xudoyberdi To‘xtaboyev</h2>
+              <p style="font-size:13px; line-height:1.45;">Bu asar Hoshimjon ismli sho‘x bolaning sehrli qalpoqcha topib olishi va boshidan kechirgan kulgili sarguzashtlari haqida.</p>
+              <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=500&q=60" alt="Kitob" style="width:100%; height:110px; object-fit:cover; border-radius:8px;" />
+              <a href="https://uz.wikipedia.org/wiki/Sariq_devni_minib" target="_blank" style="font-size:13px; color:#0284c7; font-weight:800;">👉 Kitob haqida batafsil o‘qish</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: SUBMISSION CHECKLIST -->
+      <section class="slide">
+        <div>
+          <div class="tag">&lt;06 · tekshirish&gt;</div>
+          <h1 class="stitle">Topshirishdan oldin tekshiring!</h1>
+          <p class="ssub">Har bir bandni bajarib, ustiga bosing:</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center;">
+          <div class="check-card" onclick="this.classList.toggle('done')">⬜ 1. Fayl oxiri <code>.html</code> bilan tugagan (<code>sevimli-kitobim.html</code>)</div>
+          <div class="check-card" onclick="this.classList.toggle('done')">⬜ 2. <code>&lt;title&gt;</code> ichida sahifa nomi yozilgan</div>
+          <div class="check-card" onclick="this.classList.toggle('done')">⬜ 3. <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code> va kamida 2 ta <code>&lt;p&gt;</code> matn bor</div>
+          <div class="check-card" onclick="this.classList.toggle('done')">⬜ 4. <code>&lt;img src="..."&gt;</code> rasm brauzerda ko‘rinib turibdi</div>
+          <div class="check-card" onclick="this.classList.toggle('done')">⬜ 5. <code>&lt;a href="..."&gt;</code> havola bosilganda ishlayapti va skrinshot guruhga yuborildi</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <span style="font-size:13px; color:var(--green); font-weight:700;">🎉 Barakalla! Keyingi darsda CSS bilan sahifangizni bezaymiz.</span>
+          <button class="btn-ghost" onclick="goSlide(0)">↻ Boshidan ko‘rish</button>
         </div>
       </section>
 
@@ -648,7 +579,7 @@ Yangilash: F5</div>
 
   <footer class="bottombar">
     <button class="btn-ghost" onclick="prevSlide()">← Oldingi</button>
-    <span style="font-size:12px; color:var(--text-muted);">Klaviatura: <b>←</b> / <b>→</b></span>
+    <div class="dots" id="dotsBar"></div>
     <button class="btn-cyan" onclick="nextSlide()">Keyingi →</button>
   </footer>
 
@@ -657,15 +588,22 @@ Yangilash: F5</div>
     let idx = 0;
     let likes = 0;
 
-    function showSlide(n) {
+    function buildDots() {
+      const bar = document.getElementById('dotsBar');
+      bar.innerHTML = slides.map((_, i) => `<div class="dot ${i === 0 ? 'active' : ''}" onclick="goSlide(${i})"></div>`).join('');
+    }
+
+    function goSlide(n) {
       if (n < 0 || n >= slides.length) return;
       slides[idx].classList.remove('active');
       idx = n;
       slides[idx].classList.add('active');
+      document.getElementById('scrollFrame').scrollTop = 0;
       document.getElementById('slideCounter').textContent = `${idx + 1} / ${slides.length}`;
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i <= idx));
     }
-    function nextSlide() { showSlide(idx + 1); }
-    function prevSlide() { showSlide(idx - 1); }
+    function nextSlide() { goSlide(idx + 1); }
+    function prevSlide() { goSlide(idx - 1); }
 
     document.addEventListener('keydown', (e) => {
       if (document.activeElement.tagName === 'TEXTAREA') return;
@@ -673,6 +611,7 @@ Yangilash: F5</div>
       if (e.key === 'ArrowLeft') prevSlide();
     });
 
+    // HTML vs CSS vs JS
     function setLayer(mode) {
       const box = document.getElementById('demoSiteBox');
       const badge = document.getElementById('demoBadge');
@@ -686,7 +625,7 @@ Yangilash: F5</div>
       if (mode === 'html') {
         document.getElementById('lBtnHtml').classList.add('active');
         badge.textContent = 'HTML';
-        exp.innerHTML = '<b>HTML:</b> Sahifadagi yozuv, sarlavha, rasm va tugmani joylashtiradi. Hozircha bezaksiz, lekin <b>siz yozadigan asosiy kod shu!</b>';
+        exp.innerHTML = '<b>HTML:</b> Sahifadagi sarlavha, matn va tugmani joylashtiradi. Hozircha bezaksiz, lekin <b>siz yozadigan asosiy kod shu!</b>';
         code.textContent = '<h1>PDP Junior<\/h1>\n<p>Men HTML o‘rganyapman.<\/p>\n<button>Like<\/button>';
         status.textContent = '';
       } else if (mode === 'css') {
@@ -698,7 +637,7 @@ Yangilash: F5</div>
       } else {
         document.getElementById('lBtnJs').classList.add('active');
         badge.textContent = 'HTML + CSS + JS';
-        exp.innerHTML = '<b>+ JavaScript:</b> Tugma bosilganda hisoblagich ishlaydi — saytga harakat (interaktivlik) beradi. Endi o‘ngdagi <b>Like</b> tugmasini bosing!';
+        exp.innerHTML = '<b>+ JavaScript:</b> Tugma bosilganda hisoblagich ishlaydi — saytga harakat beradi. Endi o‘ngdagi <b>Like</b> tugmasini bosing!';
         code.textContent = '// JS harakat beradi\nbtn.onclick = () => count++;';
         status.textContent = '👆 Like tugmasini bosib ko‘ring!';
       }
@@ -710,29 +649,56 @@ Yangilash: F5</div>
       document.getElementById('demoJsStatus').textContent = `🔥 JS ishladi! Like soni: ${likes}`;
     }
 
-    const carTexts = [
-      '<b>&lt;html&gt;</b> — Butun saytni o‘rab turuvchi asosiy korpus.',
-      '<b>&lt;head&gt;</b> — Kapot osti: ekranda ko‘rinmaydi, ichki sozlamalar turadi.',
-      '<b>&lt;title&gt;</b> — <code>&lt;head&gt;</code> ichidagi nom: brauzer tabida yozilib turadi.',
-      '<b>&lt;body&gt;</b> — Salon: foydalanuvchi ko‘radigan hamma narsa shu yerda.'
+    // MINI QUIZ
+    const questions = [
+      { q: '1. Brauzerning yuqori tabidagi sahifa nomi qaysi tegda yoziladi?', opts: ['<title>', '<h1>'], ans: 0 },
+      { q: '2. Ekranda ko‘rinadigan barcha rasm va matnlar qayerga yoziladi?', opts: ['<head>', '<body>'], ans: 1 },
+      { q: '3. Rasm manzili <img> tegida qaysi atributga yoziladi?', opts: ['href', 'src'], ans: 1 },
+      { q: '4. Kitobdagi eng katta bosh sarlavha (KIRISH) qaysi tegda yoziladi?', opts: ['<h1>', '<h6>'], ans: 0 },
+      { q: '5. Havola (link) yaratish uchun qaysi teg ishlatiladi?', opts: ['<p>', '<a>'], ans: 1 }
     ];
-    function pickCar(i, btn) {
-      document.querySelectorAll('.part-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('carInfo').innerHTML = carTexts[i];
+    let score = 0;
+
+    function initQuiz() {
+      const box = document.getElementById('quizList');
+      box.innerHTML = questions.map((item, i) => `
+        <div class="q-row" id="qr-${i}">
+          <span style="font-weight:700; font-size:14px;">${item.q.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-ghost mono" onclick="answerQ(${i}, 0)">${item.opts[0].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</button>
+            <button class="btn-ghost mono" onclick="answerQ(${i}, 1)">${item.opts[1].replace(/</g,'&lt;').replace(/>/g,'&gt;')}</button>
+          </div>
+        </div>
+      `).join('');
     }
 
-    const starterPractice = '<h1>KIRISH<\/h1>\n<h2>Sariq devni minib<\/h2>\n<p>Aziz o‘quvchi! Bu kitob Hoshimjonning sarguzashtlari haqida.<\/p>\n<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=60" alt="Kitob rasmi">\n<p><a href="https://pdp.uz" target="_blank">PDP saytini ochish<\/a><\/p>';
-
-    function resetPractice() {
-      document.getElementById('liveEditor').value = starterPractice;
-      updatePreview();
+    function answerQ(qIdx, choice) {
+      const row = document.getElementById('qr-' + qIdx);
+      if (row.dataset.done) return;
+      row.dataset.done = '1';
+      if (choice === questions[qIdx].ans) {
+        row.classList.add('ok');
+        score++;
+        document.getElementById('quizScore').textContent = `${score} / 5`;
+      } else {
+        row.classList.add('bad');
+      }
     }
-    function updatePreview() {
-      document.getElementById('livePreview').innerHTML = document.getElementById('liveEditor').value;
+
+    // SANDBOX
+    const defaultSb = '<h1>KIRISH<\/h1>\n<h2>Sariq devni minib<\/h2>\n<p>Hoshimjon sehrli qalpoqcha topib oldi.<\/p>\n<img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=500&q=60" alt="Kitob">\n<p><a href="https://pdp.uz" target="_blank">PDP saytini ochish<\/a><\/p>';
+
+    function resetSandbox() {
+      document.getElementById('sbEditor').value = defaultSb;
+      renderSandbox();
+    }
+    function renderSandbox() {
+      document.getElementById('sbPreview').innerHTML = document.getElementById('sbEditor').value;
     }
 
-    resetPractice();
+    buildDots();
+    initQuiz();
+    resetSandbox();
   </script>
 </body>
 </html>
